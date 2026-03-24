@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #050505;
+  color: #0ff;
+  font-family: "VT323", monospace;
+  margin: 0;
+  overflow-x: hidden;
+  text-transform: uppercase;
+}
+
+/* CRT Scanlines */
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #f0f;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #0ff;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(11px, 9999px, 86px, 0); }
+  20% { clip: rect(65px, 9999px, 12px, 0); }
+  40% { clip: rect(114px, 9999px, 13px, 0); }
+  60% { clip: rect(14px, 9999px, 114px, 0); }
+  80% { clip: rect(98px, 9999px, 11px, 0); }
+  100% { clip: rect(43px, 9999px, 54px, 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(3px, 9999px, 4px, 0); }
+  40% { clip: rect(45px, 9999px, 66px, 0); }
+  60% { clip: rect(100px, 9999px, 23px, 0); }
+  80% { clip: rect(13px, 9999px, 88px, 0); }
+  100% { clip: rect(85px, 9999px, 12px, 0); }
+}
+
+/* CRT Flicker */
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+/* Occasional Screen Tear */
+@keyframes tear {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  21% { transform: translateX(3px); }
+  22% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+.tear {
+  animation: tear 5s infinite;
+}
